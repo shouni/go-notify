@@ -18,7 +18,7 @@ callers treat the result as a `notify.Notifier`.
 post reaches Slack but the response is lost and the request is retried, the same notification is posted twice.
 
 This library has no retry policy of its own and uses the `httpkit.Poster` it is given as is.
-`httpkit.New(timeout)` enables retry by default, so **sharing one client with other traffic
+`httpkit.New()` enables retry by default, so **sharing one client with other traffic
 can produce duplicate posts**.
 
 Deriving a client with `WithoutRetry` turns retries off for the notification path only, while
@@ -28,7 +28,7 @@ still sharing the existing client's timeout, SSRF protection and connection pool
 notifier, err := slack.NewNotifier(httpClient.WithoutRetry(), webhookURL)
 ```
 
-If no part of the client needs retries, `httpkit.New(timeout, httpkit.WithNoRetry())` works too.
+If no part of the client needs retries, `httpkit.New(httpkit.WithNoRetry())` works too (add `httpkit.WithTimeout(d)` to change the timeout).
 
 Whether a lost notification or a duplicate post is worse is the application's decision,
 so the library does not make it.
